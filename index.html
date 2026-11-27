@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Jain, Unity and Unreal game developer</title>
+<meta name="description" content="Tushar Jain builds gameplay, enemy AI and training simulators in Unity and Unreal, and fixes games that crash or lag. Hire on Upwork or Fiverr.">
+<meta property="og:title" content="Tushar Jain, Unity and Unreal game developer">
+<meta property="og:description" content="Gameplay, enemy AI, simulators, bug fixing and optimization in Unity and Unreal.">
+<meta property="og:image" content="media/mimic-bosses.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top">Tushar Jain</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Quest log</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-small" href="https://www.upwork.com/freelancers/~014af01decb5193783">Hire me</a>
+  <div class="xp" aria-hidden="true"><span class="lvl" id="lvl">Lv 1 Visitor</span><span class="xp-track"><span class="xp-fill" id="xpfill"></span></span></div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Tushar Jain</h1>
+    <p class="lede">Game developer in Unity and Unreal. I build gameplay, enemy AI and training simulators, and I fix games that crash or lag.</p>
+    <div class="actions">
+      <a class="btn" href="https://www.upwork.com/freelancers/~014af01decb5193783">Hire me on Upwork</a>
+      <a class="link" href="#work">Press start</a>
+    </div>
+  </div>
+  <figure class="hero-media">
+    <video src="media/mimic-loop.mp4" poster="media/mimic-poster.jpg" autoplay muted loop playsinline aria-label="MIMIC gameplay: the player fighting a boss in a lantern-lit arena"></video>
+    <figcaption>MIMIC, my souls-like boss rush, running in Unity 6.</figcaption>
+  </figure>
+</section>
+
+<section id="work" class="work">
+  <h2 class="section-title">Work</h2>
+
+  <article class="project mimic">
+    <div class="project-head">
+      <h3>MIMIC</h3>
+      <p class="project-line">A boss that learns how you fight.</p>
+    </div>
+    <img class="wide" src="media/mimic-bosses.jpg" alt="The four MIMIC bosses standing in the arena: a masked samurai, a hooded ninja, an armoured giant and a shield knight" loading="lazy" width="1600" height="666">
+    <div class="project-body">
+      <div class="copy">
+        <p>A souls-like boss rush I built alone in Unity 6 with URP: four bosses, five weapons and an original score. Each boss watches how you play. When you die, it names the habit it caught, picks one of fifteen counters to use against you next round, and tells you how to beat it.</p>
+        <ul class="facts">
+          <li>Melee combat with lock-on targeting</li>
+          <li>Adaptive boss AI that records habits and chooses counters</li>
+          <li>HUD, death lessons and a colour grade for each arena</li>
+          <li>An autopilot mode that plays the game by itself for testing and capture</li>
+        </ul>
+      </div>
+
+      <div class="lesson" id="lesson">
+        <h4>What would the boss learn from you?</h4>
+        <p class="lesson-ask">Pick the habit that sounds like you.</p>
+        <div class="habits" role="group" aria-label="Your habit">
+          <button type="button" data-trait="0" aria-pressed="true">I roll the moment I see a windup</button>
+          <button type="button" data-trait="1" aria-pressed="false">I heal as soon as I'm low</button>
+          <button type="button" data-trait="2" aria-pressed="false">I back off to catch my breath</button>
+          <button type="button" data-trait="3" aria-pressed="false">I swing until my combo runs out</button>
+          <button type="button" data-trait="4" aria-pressed="false">I always circle the same way</button>
+          <button type="button" data-trait="5" aria-pressed="false">I parry the instant I see it coming</button>
+          <button type="button" data-trait="6" aria-pressed="false">I spend all my stamina attacking</button>
+        </div>
+        <div class="card" aria-live="polite">
+          <p class="died">You died</p>
+          <p class="will">It will now</p>
+          <p class="trait" id="trait">Delayed swing</p>
+          <p class="desc" id="desc">Holds the swing back to eat your early roll.</p>
+          <p class="counter"><span>Counter:</span> <span id="counter">Roll on the blade, not on the windup.</span></p>
+        </div>
+        <p class="note">These are real lines from the game's code.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <img src="media/mimic-duel.jpg" alt="Close-up duel between the player and a boss" loading="lazy" width="1600" height="900">
+      <img src="media/mimic-lesson.jpg" alt="MIMIC death screen naming the counter Delayed Swing" loading="lazy" width="1600" height="558">
+      <img src="media/mimic-hud.jpg" alt="MIMIC in play with the full HUD" loading="lazy" width="1600" height="900">
+    </div>
+  </article>
+
+  <article class="project storm">
+    <div class="storm-media">
+      <video src="media/storm-loop.mp4" poster="media/storm-poster.jpg" autoplay muted loop playsinline aria-label="Stormmorph gameplay: a tornado tearing through a city"></video>
+      <img src="media/storm-cover.jpg" alt="Stormmorph cover art" loading="lazy" width="1600" height="900">
+    </div>
+    <div class="storm-copy">
+      <h3>Stormmorph</h3>
+      <p class="project-line">Grow a tornado. Flatten a city.</p>
+      <p>A physics comedy for the browser, built in Unity for WebGL and the CrazyGames platform. You compete with bots to grow the biggest storm, then spend what you smash on upgrades and skins.</p>
+      <ul class="facts">
+        <li>Physics destruction tuned to run smoothly in a browser</li>
+        <li>Bots, an upgrades and skins economy, and saves</li>
+        <li>CrazyGames SDK integration</li>
+      </ul>
+      <p>It runs on a game kit I built for web games: platform services, saving, audio, UI, game feel and test tools. With the kit I made a second game, Wrecktopia, in about a week.</p>
+      <div class="pair">
+        <img src="media/storm-4s.jpg" alt="Stormmorph tornado growing between buildings" loading="lazy" width="1280" height="769">
+        <img src="media/storm-9s.jpg" alt="Stormmorph tornado scattering cars and debris" loading="lazy" width="1280" height="769">
+      </div>
+    </div>
+  </article>
+
+  <div class="more">
+    <h3>More projects</h3>
+    <dl>
+      <div><dt>Stray Signal</dt><dd>A courier roguelite for Android: touch-controlled bike combat in a procedurally generated city, with deliveries, factions, three bosses and meta progression. Unity 6, 2D URP.</dd></div>
+      <div><dt>Wrecktopia</dt><dd>A second physics web game, built in about a week on the same game kit as Stormmorph.</dd></div>
+      <div><dt>AI Mesh Generator</dt><dd>A Blender add-on that turns text or an image into a rigged 3D model and exports it to Unity. Python, covered by over 100 automated tests.</dd></div>
+      <div><dt>Earlier games</dt><dd>BatSang, a 3D action and parkour shooter that won at the Seamedu Game Awards 2024, the arena shooter Tanks, Flappy Bat, and entries to Globant Game Jam and Seamedu Game Jam 2022. <a href="https://tusharjain.itch.io/">Play them on itch.io</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="experience" class="experience">
+  <h2 class="section-title">Quest log</h2>
+  <ol class="jobs">
+    <li>
+      <p class="when">Oct 2025 to now<span class="status live">Quest in progress</span></p>
+      <div>
+        <h3>Associate Game Developer, Tecknotrove Systems</h3>
+        <p>I build defence training simulators in Unity: an air-defence simulator and a small-arms simulator, connected to real weapon hardware, an instructor station and VR and MR players. I built the replay system, the radar view and the flare system, moved the air-defence simulator from the Built-in pipeline to URP with Addressables on schedule, and closed about 180 tasks including every customer acceptance-test fix.</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">Jan to Aug 2025<span class="status">Quest complete</span></p>
+      <div>
+        <h3>Unreal Game Developer, Zen Technologies</h3>
+        <p>I designed and built the whole bot AI for a multiplayer shooter in Unreal Engine with C++ and Behavior Trees: patrol, hearing, last-known-position tracking, chase and combat, replicated over the network for Free-for-All and Team Deathmatch, with Easy, Medium and Hard bots set from data tables.</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">2023 to 2024<span class="status">Quest complete</span></p>
+      <div>
+        <h3>Unity Game Developer, CodingKraft</h3>
+        <p>Quest systems, enemy spawners and enemy AI, mini-maps and in-game UI, object pooling and memory work, and extensions to third-party frameworks such as Game Kit Controller and Emerald AI.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="edu">BCA in Game Development, Seamedu School of Pro-Expressionism, 2024.</p>
+</section>
+
+<section id="services" class="services">
+  <h2 class="section-title">Hire me for</h2>
+  <div class="offer-list">
+    <a class="offer" href="https://www.fiverr.com/tusharjain215/fix-bugs-errors-and-lag-in-your-unity-game">
+      <h3>Bugs, crashes and lag</h3>
+      <p>I find why your Unity game crashes, throws errors or drops frames, fix it, and explain what was wrong.</p>
+      <span class="go">Book on Fiverr</span>
+    </a>
+    <a class="offer" href="https://www.fiverr.com/tusharjain215/develop-a-3d-unity-game-for-mobile-webgl-or-pc">
+      <h3>A game, start to finish</h3>
+      <p>From a one-mechanic prototype to a finished game with menus, saves and a build for mobile, WebGL or PC.</p>
+      <span class="go">Book on Fiverr</span>
+    </a>
+    <a class="offer" href="https://www.fiverr.com/tusharjain215/add-admob-ads-and-in-app-purchases-to-your-unity-game">
+      <h3>Ads and in-app purchases</h3>
+      <p>AdMob or LevelPlay ads, a consent form and Unity IAP, tested on a real Android build.</p>
+      <span class="go">Book on Fiverr</span>
+    </a>
+    <a class="offer" href="https://www.upwork.com/freelancers/~014af01decb5193783">
+      <h3>Enemy AI and gameplay systems</h3>
+      <p>Behaviour trees, perception, combat and bots in Unity or Unreal, for a feature or a whole project.</p>
+      <span class="go">Hire on Upwork</span>
+    </a>
+  </div>
+  <p class="tools">I work in Unity 6 and Unreal Engine with C#, C++, Blueprints and Python, using URP, Addressables, NavMesh, Behavior Trees and Git.</p>
+</section>
+
+</main>
+
+<footer id="contact" class="foot">
+  <h2>Let's build your game.</h2>
+  <p class="foot-line">Ready, player two? Send me your project on Upwork or Fiverr.</p>
+  <ul class="links">
+    <li><a href="https://www.upwork.com/freelancers/~014af01decb5193783">Upwork</a></li>
+    <li><a href="https://www.fiverr.com/tusharjain215">Fiverr</a></li>
+    <li><a href="https://www.linkedin.com/in/tushar-jain-677414452">LinkedIn</a></li>
+    <li><a href="https://tusharjain.itch.io/">itch.io</a></li>
+    <li><a href="https://youtu.be/pqQ4QOnU45Y">Showreel on YouTube</a></li>
+  </ul>
+  <p class="big-name" aria-hidden="true">Tushar Jain</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-k">Achievement unlocked</span><span class="toast-t" id="toast-t"></span></div>
+<script src="main.js"></script>
+</body>
+</html>
