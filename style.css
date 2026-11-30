@@ -233,3 +233,71 @@ figcaption { color: var(--ink-2); font-size: 16px; margin-top: 12px; }
 .status.live::before { background: #6fe08a; animation: blink 1.6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .status.live::before { animation: none; } }
+
+/* ---------- retro layer: cabinets, games, coins ---------- */
+:root { --pix: "Press Start 2P", monospace; }
+.hero-tip { margin-top: 18px; color: var(--ink-2); font-size: 16px; }
+.game-slot { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: center; margin-top: 64px; }
+.game-copy h4 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+.game-copy p { margin-top: 12px; max-width: 40ch; }
+.storm-game { margin: 0 0 var(--gap); }
+
+.cab { background: #0a0808; padding: 14px; }
+.cab-screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.cab-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+.cab canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+.cab-start {
+  position: absolute; inset: 0; z-index: 2; border: 0; cursor: pointer; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px;
+  background: rgba(10, 8, 8, .72); font-family: var(--pix); text-align: center; transition: background .2s;
+}
+.cab-start:hover { background: rgba(10, 8, 8, .55); }
+.cab-title { font-size: clamp(11px, 1.3vw, 16px); line-height: 1.5; }
+.cab-press { font-size: clamp(10px, 1.1vw, 13px); color: var(--accent); animation: blink 1s steps(2) infinite; }
+.cab-hint { font-family: var(--display); font-size: 15px; color: var(--ink-2); max-width: 34ch; }
+.cab.playing .cab-start { display: none; }
+.cab-bar { display: flex; align-items: center; gap: 16px; margin-top: 10px; font-size: 15px; color: var(--ink-2); flex-wrap: wrap; }
+.cab-score { font-family: var(--pix); font-size: 10px; color: var(--ink); }
+.cab-score b { color: var(--accent); font-weight: 400; }
+.cab-keys { margin-left: auto; }
+.cab-sound { font: inherit; font-size: 14px; background: var(--ground-3); color: var(--ink-2); border: 0; padding: 6px 10px; cursor: pointer; }
+.cab-sound[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.cab-pad { display: flex; gap: 8px; margin-top: 10px; }
+.cab-pad[hidden] { display: none; }
+.cab-pad button { flex: 1; font-family: var(--pix); font-size: 12px; padding: 18px 8px; border: 0; background: var(--ground-3); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+.cab-pad button:active { background: var(--accent); color: var(--accent-ink); }
+.cab-pad .pad-l + .pad-r { margin-left: 16px; }
+
+.arcade { padding: var(--gap) var(--margin) 0; }
+.arcade-lede { font-size: clamp(20px, 1.8vw, 24px); max-width: 52ch; margin: -24px 0 48px; }
+.cabinets { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cabinet-wrap figcaption { margin-top: 12px; font-size: 16px; }
+
+/* hidden coins */
+.pix-coin { display: inline-block; width: 12px; height: 12px; background: #ffd24a; box-shadow: inset -3px -3px 0 #c98a1a, inset 3px 3px 0 #fff1b0; vertical-align: -1px; }
+.coins-count { display: inline-flex; align-items: center; gap: 8px; font-family: var(--pix); font-size: 10px; color: #ffd24a; white-space: nowrap; }
+.coin {
+  position: absolute; z-index: 5; width: 22px; height: 22px; border: 0; padding: 0; cursor: pointer;
+  background: #ffd24a; box-shadow: inset -5px -5px 0 #c98a1a, inset 5px 5px 0 #fff1b0;
+  animation: coin-bob 1.4s ease-in-out infinite, coin-spin 2.8s steps(4) infinite;
+}
+.coin:hover { transform: scale(1.25); }
+.coin.got { animation: coin-got .5s var(--ease) forwards; pointer-events: none; }
+@keyframes coin-bob { 50% { translate: 0 -6px; } }
+@keyframes coin-spin { 0%, 100% { scale: 1 1; } 50% { scale: .35 1; } }
+@keyframes coin-got { to { translate: 0 -60px; opacity: 0; scale: 1.6; } }
+.has-coin { position: relative; }
+
+@media (max-width: 960px) {
+  .game-slot, .cabinets { grid-template-columns: 1fr; gap: 20px; }
+  .cab-keys { display: none; }
+}
+@media (max-width: 640px) {
+  .coins-count { font-size: 8px; }
+  .lvl { min-width: 0; }
+  .cab { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coin { animation: none; } .cab-press { animation: none; }
+}

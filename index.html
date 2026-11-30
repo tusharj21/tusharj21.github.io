@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/mimic-bosses.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,12 +19,13 @@
   <a class="mark" href="#top">Tushar Jain</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
+    <a href="#arcade">Arcade</a>
     <a href="#experience">Quest log</a>
     <a href="#services">Services</a>
     <a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-small" href="https://www.upwork.com/freelancers/~014af01decb5193783">Hire me</a>
-  <div class="xp" aria-hidden="true"><span class="lvl" id="lvl">Lv 1 Visitor</span><span class="xp-track"><span class="xp-fill" id="xpfill"></span></span></div>
+  <div class="xp" aria-hidden="true"><span class="lvl" id="lvl">Lv 1 Visitor</span><span class="xp-track"><span class="xp-fill" id="xpfill"></span></span><span class="coins-count" title="Hidden coins found"><i class="pix-coin"></i><span id="coins">0/8</span></span></div>
 </header>
 
 <main id="top">
@@ -33,6 +34,7 @@
   <div class="hero-text">
     <h1>Tushar Jain</h1>
     <p class="lede">Game developer in Unity and Unreal. I build gameplay, enemy AI and training simulators, and I fix games that crash or lag.</p>
+    <p class="hero-tip">This page has four playable games and eight hidden coins.</p>
     <div class="actions">
       <a class="btn" href="https://www.upwork.com/freelancers/~014af01decb5193783">Hire me on Upwork</a>
       <a class="link" href="#work">Press start</a>
@@ -86,6 +88,13 @@
         <p class="note">These are real lines from the game's code.</p>
       </div>
     </div>
+    <div class="game-slot">
+      <div class="game-copy">
+        <h4>Play it: Boss Dodge</h4>
+        <p>A pocket version of MIMIC. Roll through the swing and strike while the boss recovers. Fall into a habit and it learns, just like the real one.</p>
+      </div>
+      <div data-game="boss"></div>
+    </div>
     <div class="strip">
       <img src="media/mimic-duel.jpg" alt="Close-up duel between the player and a boss" loading="lazy" width="1600" height="900">
       <img src="media/mimic-lesson.jpg" alt="MIMIC death screen naming the counter Delayed Swing" loading="lazy" width="1600" height="558">
@@ -115,6 +124,14 @@
     </div>
   </article>
 
+  <div class="game-slot storm-game">
+    <div class="game-copy">
+      <h4>Play it: Tornado Rush</h4>
+      <p>Thirty seconds, one storm, one city. Swallow anything smaller than you and keep growing.</p>
+    </div>
+    <div data-game="tornado"></div>
+  </div>
+
   <div class="more">
     <h3>More projects</h3>
     <dl>
@@ -123,6 +140,21 @@
       <div><dt>AI Mesh Generator</dt><dd>A Blender add-on that turns text or an image into a rigged 3D model and exports it to Unity. Python, covered by over 100 automated tests.</dd></div>
       <div><dt>Earlier games</dt><dd>BatSang, a 3D action and parkour shooter that won at the Seamedu Game Awards 2024, the arena shooter Tanks, Flappy Bat, and entries to Globant Game Jam and Seamedu Game Jam 2022. <a href="https://tusharjain.itch.io/">Play them on itch.io</a>.</dd></div>
     </dl>
+  </div>
+</section>
+
+<section id="arcade" class="arcade">
+  <h2 class="section-title">Arcade</h2>
+  <p class="arcade-lede">Two more games I built for this page, in plain JavaScript on a small engine of my own. High scores stay in your browser.</p>
+  <div class="cabinets">
+    <figure class="cabinet-wrap">
+      <div data-game="dash"></div>
+      <figcaption>Signal Dash rides the courier bike from Stray Signal, my Android roguelite.</figcaption>
+    </figure>
+    <figure class="cabinet-wrap">
+      <div data-game="gunner"></div>
+      <figcaption>Range Run is a run-and-gun nod to the training ranges I build at work.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -197,6 +229,11 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-k">Achievement unlocked</span><span class="toast-t" id="toast-t"></span></div>
+<script src="games/engine.js"></script>
+<script src="games/boss.js"></script>
+<script src="games/tornado.js"></script>
+<script src="games/dash.js"></script>
+<script src="games/gunner.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
